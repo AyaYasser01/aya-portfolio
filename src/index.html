@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <title>Aya Yasser — Frontend Developer</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Theme bootstrap: apply saved theme before first paint (dark by default). Keep this script. -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('aya-theme');
+        if (t === 'light') document.documentElement.classList.remove('dark');
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- SEO -->
+  <meta name="description" content="Aya Yasser — Frontend Developer in Cairo, Egypt. Building modern, fast web interfaces with Angular, React, TypeScript and Tailwind CSS.">
+  <meta name="author" content="Aya Yasser">
+  <meta name="keywords" content="Aya Yasser, Frontend Developer, Angular, React, TypeScript, JavaScript, Tailwind CSS, Bootstrap, Web Developer, Cairo, Egypt, Portfolio">
+  <meta name="robots" content="index, follow">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#07080d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+
+  <!-- Open Graph / Twitter (set absolute URLs once a domain exists — see README) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aya Yasser">
+  <meta property="og:title" content="Aya Yasser — Frontend Developer">
+  <meta property="og:description" content="Frontend Developer in Cairo, Egypt. Building modern, fast web interfaces with Angular, React, TypeScript and Tailwind CSS.">
+  <meta property="og:image" content="/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aya Yasser — Frontend Developer">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aya Yasser — Frontend Developer">
+  <meta name="twitter:description" content="Frontend Developer in Cairo, Egypt. Building modern, fast web interfaces with Angular, React, TypeScript and Tailwind CSS.">
+  <meta name="twitter:image" content="/og-image.jpg">
+
+  <!-- Icons -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap">
+
+  <!-- Hero photo (LCP) -->
+  <link rel="preload" as="image" href="assets/aya.jpg" fetchpriority="high">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Aya Yasser Mahmoud",
+    "alternateName": "Aya Yasser",
+    "jobTitle": "Frontend Developer",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Cairo",
+      "addressCountry": "Egypt"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Higher Institute of Computer and Information Systems"
+    },
+    "knowsAbout": ["Angular", "React", "TypeScript", "JavaScript", "Tailwind CSS", "Bootstrap"],
+    "sameAs": [
+      "https://www.linkedin.com/in/ayayasser/",
+      "https://github.com/AyaYasser01"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <noscript>
+    <div style="padding:2rem;text-align:center;font-family:system-ui,sans-serif;color:#f4f4f8;background:#07080d">
+      This portfolio needs JavaScript to run. Please enable JavaScript, or reach Aya on
+      <a href="https://www.linkedin.com/in/ayayasser/" style="color:#8b74ff">LinkedIn</a> or
+      <a href="https://github.com/AyaYasser01" style="color:#2dd4bf">GitHub</a>.
+    </div>
+  </noscript>
+  <app-root></app-root>
+</body>
+</html>

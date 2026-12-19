@@ -1,0 +1,74 @@
+:host { display: block; }
+
+/* Soft grid, faded out toward the edges */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, var(--c-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--c-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 30%, transparent 75%);
+}
+
+.orb { will-change: transform; animation: drift 18s ease-in-out infinite alternate; }
+.orb-2 { animation-duration: 22s; animation-direction: alternate-reverse; }
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(40px, 30px, 0) scale(1.12); }
+}
+
+/* Rotating keyword: 4 words, 3s each */
+.words { animation: words 12s cubic-bezier(0.7, 0, 0.3, 1) infinite; }
+@keyframes words {
+  0%, 21% { transform: translateY(0); }
+  25%, 46% { transform: translateY(-1.5em); }
+  50%, 71% { transform: translateY(-3em); }
+  75%, 96% { transform: translateY(-4.5em); }
+  100% { transform: translateY(-6em); }
+}
+
+.photo-frame {
+  background: linear-gradient(140deg, var(--c-accent), transparent 45%, transparent 55%, var(--c-accent-2));
+}
+
+.float { animation: float 6s ease-in-out infinite; }
+.float-2 { animation-delay: -3s; }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.scroll-dot { animation: scroll 1.8s ease-in-out infinite; }
+@keyframes scroll {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(12px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb, .float, .scroll-dot { animation: none; }
+  .words { animation: none; }
+}
+
+.social {
+  display: grid; place-items: center; width: 2.6rem; height: 2.6rem;
+  border-radius: 9999px; border: 1px solid var(--c-line);
+  background: color-mix(in oklab, var(--c-surface) 70%, transparent);
+  color: var(--c-muted);
+  transition: color .25s, border-color .25s, transform .25s, background-color .25s;
+}
+.social:hover { color: var(--c-accent); border-color: color-mix(in oklab, var(--c-accent) 50%, transparent); transform: translateY(-2px); }
+
+.glass {
+  display: flex; align-items: center; gap: .65rem;
+  padding: .55rem .9rem .55rem .55rem; border-radius: 1rem;
+  border: 1px solid var(--c-line);
+  background: color-mix(in oklab, var(--c-surface) 72%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px -12px rgb(0 0 0 / .25);
+  color: var(--c-fg);
+}
+
+/* Photo entrance: transform only (no opacity) so the LCP image paints immediately */
+.hero-photo-in { animation: photo-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes photo-in { from { transform: translateY(16px) scale(0.98); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-photo-in { animation: none; } }

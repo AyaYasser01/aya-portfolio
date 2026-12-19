@@ -1,0 +1,144 @@
+@import 'tailwindcss';
+
+/* Class-based dark mode: <html class="dark"> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. Components use these via Tailwind utilities
+ * (bg-bg, bg-surface, text-fg, text-muted, border-line, text-accent, ...).
+ * Light values are the default; .dark overrides them.
+ */
+:root {
+  --c-bg: #f7f7fb;
+  --c-bg-soft: #eef0f7;
+  --c-surface: #ffffff;
+  --c-surface-2: #f2f3f9;
+  --c-fg: #0d0f1a;
+  --c-muted: #5a6075;
+  --c-line: rgb(13 15 26 / 0.09);
+  --c-accent: #6d4aff;
+  --c-accent-2: #0ea5a4;
+  --c-accent-soft: rgb(109 74 255 / 0.1);
+  --c-glow: rgb(109 74 255 / 0.18);
+  color-scheme: light;
+}
+
+.dark {
+  --c-bg: #07080d;
+  --c-bg-soft: #0c0e16;
+  --c-surface: #10121b;
+  --c-surface-2: #161927;
+  --c-fg: #eef0fa;
+  --c-muted: #9097ad;
+  --c-line: rgb(238 240 250 / 0.08);
+  --c-accent: #8b74ff;
+  --c-accent-2: #2dd4bf;
+  --c-accent-soft: rgb(139 116 255 / 0.14);
+  --c-glow: rgb(139 116 255 / 0.28);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-bg-soft: var(--c-bg-soft);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-fg: var(--c-fg);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-accent: var(--c-accent);
+  --color-accent-2: var(--c-accent-2);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-glow: var(--c-glow);
+}
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Sora', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  ::selection {
+    background: var(--c-accent);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Reusable utilities (Tailwind v4 @utility so they work with variants) */
+@utility container-x {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+@utility section-y {
+  @apply py-24 sm:py-32;
+}
+@utility text-gradient {
+  background: linear-gradient(100deg, var(--c-accent) 0%, var(--c-accent-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility card {
+  @apply rounded-2xl border border-line bg-surface;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-300 select-none;
+}
+@utility btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white transition duration-300 select-none;
+  background: linear-gradient(100deg, var(--c-accent), color-mix(in oklab, var(--c-accent) 60%, var(--c-accent-2)));
+  box-shadow: 0 8px 30px -8px var(--c-glow);
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 40px -10px var(--c-glow);
+  }
+}
+@utility btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-surface/60 px-5 py-2.5 text-sm font-semibold text-fg backdrop-blur transition duration-300 select-none hover:border-accent/50 hover:text-accent;
+}
+@utility chip {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2 px-3 py-1 text-xs font-medium text-muted;
+}
+
+/* Scroll reveal (driven by the appReveal directive) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

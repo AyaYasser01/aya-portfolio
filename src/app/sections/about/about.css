@@ -1,0 +1,37 @@
+.bento {
+  position: relative;
+  border-radius: 1rem;
+  border: 1px solid var(--c-line);
+  background:
+    linear-gradient(160deg, var(--c-accent-soft), transparent 45%),
+    var(--c-surface);
+  padding: 1.25rem;
+  transition:
+    transform 0.4s var(--ease-out-expo, ease),
+    border-color 0.3s ease,
+    box-shadow 0.4s ease;
+}
+.bento:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in oklab, var(--c-accent) 45%, transparent);
+  box-shadow: 0 18px 40px -18px var(--c-glow);
+}
+.stat {
+  background:
+    linear-gradient(135deg, var(--c-accent-soft), color-mix(in oklab, var(--c-accent-2) 10%, transparent)),
+    var(--c-surface);
+}
+.icon-tile {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  color: var(--c-accent);
+  background: var(--c-accent-soft);
+  border: 1px solid color-mix(in oklab, var(--c-accent) 20%, transparent);
+  transition: transform 0.4s var(--ease-out-expo, ease);
+}
+.bento:hover .icon-tile {
+  transform: scale(1.06) rotate(-4deg);
+}

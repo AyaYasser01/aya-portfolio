@@ -1,0 +1,47 @@
+:host {
+  display: block;
+}
+
+/* Horizontal track: first card aligns with .container-x (max-w-6xl, px-5 / sm:px-8). */
+.track {
+  --edge: calc(max(0px, (100% - 72rem) / 2) + 1.25rem);
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--edge);
+  padding: 0.75rem var(--edge) 1.5rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.track::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 640px) {
+  .track {
+    --edge: calc(max(0px, (100% - 72rem) / 2) + 2rem);
+    gap: 1.5rem;
+  }
+}
+.track.is-dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+@media (pointer: fine) {
+  .track {
+    cursor: grab;
+  }
+}
+
+.slide {
+  flex: 0 0 auto;
+  width: min(85vw, 440px);
+  scroll-snap-align: start;
+}
+@media (min-width: 1024px) {
+  .slide {
+    width: 460px;
+  }
+}
